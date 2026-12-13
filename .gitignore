@@ -1,0 +1,18 @@
+# Entorno y credenciales locales
+.env
+.venv/
+venv/
+env/
+
+# Bases de datos locales SQLite
+*.db
+*.sqlite
+*.sqlite3
+
+# Caché de Python y editores
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.vscode/
+.idea/
