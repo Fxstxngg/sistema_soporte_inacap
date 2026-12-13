@@ -1,10 +1,11 @@
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 from config.settings import DB_PATH
 
 
 class DatabaseConnection:
-    """Gestiona la conexión a SQLite con integridad referencial y consultas parametrizadas."""
+    """Gestiona la conexión a SQLite con integridad referencial y cierre seguro."""
 
     def __init__(self, db_path: str = DB_PATH):
         self._db_path = db_path
@@ -17,12 +18,12 @@ class DatabaseConnection:
         return conn
 
     def ejecutar_consulta(self, query: str, params: tuple = ()) -> list[sqlite3.Row]:
-        with self.conectar() as conn:
+        with closing(self.conectar()) as conn:
             cursor = conn.execute(query, params)
             return cursor.fetchall()
 
     def ejecutar_comando(self, query: str, params: tuple = ()) -> int:
-        with self.conectar() as conn:
+        with closing(self.conectar()) as conn:
             cursor = conn.execute(query, params)
             conn.commit()
             return cursor.lastrowid

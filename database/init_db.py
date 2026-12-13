@@ -1,6 +1,7 @@
 from datetime import datetime
 from database.connection import DatabaseConnection
 from utils.security import hashear_password
+from contextlib import closing
 
 
 def inicializar_base_datos() -> None:
@@ -51,7 +52,7 @@ def inicializar_base_datos() -> None:
     );
     """
 
-    with db.conectar() as conn:
+    with closing(db.conectar()) as conn:
         conn.executescript(script_tablas)
 
         existe_admin = conn.execute(
