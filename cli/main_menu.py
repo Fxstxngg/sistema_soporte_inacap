@@ -1,0 +1,38 @@
+from services.auth_service import AuthService
+from utils.exceptions import PermisoError
+
+
+class MainMenu:
+    """Menú principal dinámico según el perfil del usuario autenticado."""
+
+    def __init__(self, auth_service: AuthService) -> None:
+        self._auth_service = auth_service
+
+    def mostrar(self) -> None:
+        while self._auth_service.usuario_actual is not None:
+            usuario = self._auth_service.usuario_actual
+            print("\n----------------------------------------------")
+            print(f" Sesión activa: {usuario.nombre} | Perfil: {usuario.rol}")
+            print("----------------------------------------------")
+            print("1. Gestión de Solicitudes de Soporte")
+            print("2. Consultas y Reportes")
+            print("3. Gestión de Categorías")
+            if usuario.es_administrador():
+                print("4. Gestión de Usuarios (Solo Administrador)")
+            print("0. Cerrar sesión")
+
+            opcion = input("Seleccione una opción: ").strip()
+
+            if opcion == "0":
+                self._auth_service.cerrar_sesion()
+                print("\n[OK] Sesión cerrada correctamente.")
+            elif opcion in ("1", "2", "3"):
+                print("\n[INFO] Módulo listo para conectar en el siguiente bloque.")
+            elif opcion == "4":
+                try:
+                    self._auth_service.requerir_administrador()
+                    print("\n[INFO] Módulo de usuarios listo para conectar con HU-03.")
+                except PermisoError as error:
+                    print(f"\n[ERROR] {error}")
+            else:
+                print("[!] Opción no válida.")

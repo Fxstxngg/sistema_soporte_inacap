@@ -1,11 +1,23 @@
+from cli.login_menu import LoginMenu
+from cli.main_menu import MainMenu
 from database.connection import DatabaseConnection
+from database.init_db import inicializar_base_datos
+from services.auth_service import AuthService
 
 
 def main() -> None:
+    inicializar_base_datos()
     db = DatabaseConnection()
-    usuarios = db.ejecutar_consulta("SELECT username, rol FROM usuarios WHERE activo = 1")
-    print("=== Sistema de Gestión de Solicitudes de Soporte ===")
-    print(f"Conexión exitosa. Usuarios activos disponibles: {len(usuarios)}")
+    auth_service = AuthService(db)
+    login_menu = LoginMenu(auth_service)
+    main_menu = MainMenu(auth_service)
+
+    while True:
+        usuario = login_menu.mostrar()
+        if usuario is None:
+            print("Saliendo del sistema. ¡Hasta pronto!")
+            break
+        main_menu.mostrar()
 
 
 if __name__ == "__main__":
