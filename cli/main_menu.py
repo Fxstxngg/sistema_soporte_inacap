@@ -1,3 +1,5 @@
+from __future__ import annotations
+from cli.usuario_menu import UsuarioMenu
 from services.auth_service import AuthService
 from utils.exceptions import PermisoError
 
@@ -5,8 +7,13 @@ from utils.exceptions import PermisoError
 class MainMenu:
     """Menú principal dinámico según el perfil del usuario autenticado."""
 
-    def __init__(self, auth_service: AuthService) -> None:
+    def __init__(
+        self,
+        auth_service: AuthService,
+        usuario_menu: UsuarioMenu | None = None,
+    ) -> None:
         self._auth_service = auth_service
+        self._usuario_menu = usuario_menu
 
     def mostrar(self) -> None:
         while self._auth_service.usuario_actual is not None:
@@ -31,7 +38,10 @@ class MainMenu:
             elif opcion == "4":
                 try:
                     self._auth_service.requerir_administrador()
-                    print("\n[INFO] Módulo de usuarios listo para conectar con HU-03.")
+                    if self._usuario_menu is not None:
+                        self._usuario_menu.mostrar()
+                    else:
+                        print("\n[INFO] Módulo de usuarios no inicializado.")
                 except PermisoError as error:
                     print(f"\n[ERROR] {error}")
             else:
