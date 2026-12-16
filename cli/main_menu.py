@@ -1,4 +1,5 @@
 from __future__ import annotations
+from cli.solicitud_menu import SolicitudMenu
 from cli.usuario_menu import UsuarioMenu
 from services.auth_service import AuthService
 from utils.exceptions import PermisoError
@@ -10,9 +11,11 @@ class MainMenu:
     def __init__(
         self,
         auth_service: AuthService,
+        solicitud_menu: SolicitudMenu | None = None,
         usuario_menu: UsuarioMenu | None = None,
     ) -> None:
         self._auth_service = auth_service
+        self._solicitud_menu = solicitud_menu
         self._usuario_menu = usuario_menu
 
     def mostrar(self) -> None:
@@ -33,7 +36,12 @@ class MainMenu:
             if opcion == "0":
                 self._auth_service.cerrar_sesion()
                 print("\n[OK] Sesión cerrada correctamente.")
-            elif opcion in ("1", "2", "3"):
+            elif opcion == "1":
+                if self._solicitud_menu is not None:
+                    self._solicitud_menu.mostrar()
+                else:
+                    print("\n[INFO] Módulo de solicitudes no inicializado.")
+            elif opcion in ("2", "3"):
                 print("\n[INFO] Módulo listo para conectar en el siguiente bloque.")
             elif opcion == "4":
                 try:
