@@ -38,6 +38,7 @@ Solución en Python con arquitectura orientada a objetos en capas y persistencia
 
 7. Usuarios ficticios de prueba
 
-    Perfil	      | Usuario	  | Contraseña
-    Administrador |	admin1	  | Admin1234!
-    Operador	  | operador1 |	Oper1234!
+   | Perfil        | Usuario   | Contraseña |
+   | ------------- | --------- | ---------- |
+   | Administrador | admin1    | Admin1234! |
+   | Operador      | operador1 | Oper1234!  |
