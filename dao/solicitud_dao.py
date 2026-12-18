@@ -2,6 +2,7 @@ from __future__ import annotations
 import sqlite3
 from database.connection import DatabaseConnection
 from models.solicitud import Solicitud
+from contextlib import closing
 
 
 class SolicitudDAO:
@@ -98,7 +99,7 @@ class SolicitudDAO:
             solicitud.responsable_id,
             solicitud.id,
         )
-        with self._db.conectar() as conn:
+        with closing(self._db.conectar()) as conn:
             cursor = conn.execute(query, params)
             conn.commit()
             return cursor.rowcount > 0
@@ -109,14 +110,14 @@ class SolicitudDAO:
             SET estado = ?
             WHERE id = ? AND activa = 1
         """
-        with self._db.conectar() as conn:
+        with closing(self._db.conectar()) as conn:
             cursor = conn.execute(query, (nuevo_estado, solicitud_id))
             conn.commit()
             return cursor.rowcount > 0
 
     def desactivar(self, solicitud_id: int) -> bool:
         query = "UPDATE solicitudes SET activa = 0 WHERE id = ? AND activa = 1"
-        with self._db.conectar() as conn:
+        with closing(self._db.conectar()) as conn:
             cursor = conn.execute(query, (solicitud_id,))
             conn.commit()
             return cursor.rowcount > 0

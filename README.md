@@ -11,7 +11,7 @@ Solución en Python con arquitectura orientada a objetos en capas y persistencia
 1. Clonar el repositorio y entrar a la carpeta del proyecto:
 
    ```bash
-   git clone [https://github.com/Fxstxngg/sistema_soporte_inacap.git](https://github.com/Fxstxngg/sistema_soporte_inacap.git)
+   git clone https://github.com/Fxstxngg/sistema_soporte_inacap.git
    cd sistema_soporte_inacap
 
 2. Instalar dependencias:

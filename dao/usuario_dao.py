@@ -2,7 +2,7 @@ from __future__ import annotations
 import sqlite3
 from database.connection import DatabaseConnection
 from models.usuario import Usuario
-
+from contextlib import closing
 
 class UsuarioDAO:
     """Gestiona las operaciones CRUD de usuarios en SQLite con consultas parametrizadas."""
@@ -37,7 +37,7 @@ class UsuarioDAO:
         query = """
             SELECT id, username, password_hash, nombre, rol, activo
             FROM usuarios
-            WHERE username = ?
+            WHERE LOWER(username) = LOWER(?)
         """
         filas = self._db.ejecutar_consulta(query, (username,))
         return self._mapear_fila(filas[0]) if filas else None
@@ -66,14 +66,14 @@ class UsuarioDAO:
             1 if usuario.activo else 0,
             usuario.id,
         )
-        with self._db.conectar() as conn:
+        with closing(self._db.conectar()) as conn:
             cursor = conn.execute(query, params)
             conn.commit()
             return cursor.rowcount > 0
 
     def desactivar(self, usuario_id: int) -> bool:
         query = "UPDATE usuarios SET activo = 0 WHERE id = ?"
-        with self._db.conectar() as conn:
+        with closing(self._db.conectar()) as conn:
             cursor = conn.execute(query, (usuario_id,))
             conn.commit()
             return cursor.rowcount > 0

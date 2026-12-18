@@ -6,7 +6,7 @@ from config.settings import HASH_ITERATIONS
 
 def hashear_password(password_plano: str) -> str:
     """Genera un hash seguro PBKDF2-HMAC-SHA256 con salt aleatorio."""
-    if not password_plano or len(password_plano) < 6:
+    if not password_plano or not password_plano.strip() or len(password_plano) < 6:
         raise ValueError("La contraseña debe tener al menos 6 caracteres.")
     salt = os.urandom(16)
     clave_derivada = hashlib.pbkdf2_hmac(
