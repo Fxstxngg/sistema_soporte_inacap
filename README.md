@@ -27,12 +27,17 @@ Solución en Python con arquitectura orientada a objetos en capas y persistencia
     python -m database.init_db
     
 5. Ejecutar la aplicación:
+
     python main.py
 
-6. python -m unittest discover -s tests -v
-    python -m unittest discover -s tests -v
+6. Ejecutar las pruebas automatizadas (QA):
+
+   ```bash
+   python -m unittest discover -s tests -v
+
 
 7. Usuarios ficticios de prueba
-    Perfil	        Usuario	    Contraseña
-    Administrador	admin1	    Admin1234!
-    Operador	    operador1	Oper1234!
+
+    Perfil	      | Usuario	  | Contraseña
+    Administrador |	admin1	  | Admin1234!
+    Operador	  | operador1 |	Oper1234!

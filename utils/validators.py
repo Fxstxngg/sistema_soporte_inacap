@@ -33,6 +33,10 @@ def validar_prioridad(prioridad: str) -> str:
 
 
 def validar_estado(estado: str) -> str:
-    if estado not in ESTADOS_VALIDOS:
+    if not isinstance(estado, str):
         raise ValidacionError(f"Estado no permitido. Use: {', '.join(ESTADOS_VALIDOS)}.")
-    return estado
+    estados_normalizados = {e.casefold(): e for e in ESTADOS_VALIDOS}
+    clave = " ".join(estado.split()).casefold()
+    if clave not in estados_normalizados:
+        raise ValidacionError(f"Estado no permitido. Use: {', '.join(ESTADOS_VALIDOS)}.")
+    return estados_normalizados[clave]
