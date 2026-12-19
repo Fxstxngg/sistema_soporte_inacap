@@ -1,42 +1,43 @@
-# Sistema de Gestión de Solicitudes de Soporte Técnico
-Solución en Python con arquitectura orientada a objetos en capas y persistencia relacional en SQLite3 para centralizar solicitudes de soporte técnico, control de acceso por perfiles (Administrador / Operador) y trazabilidad de estados.
-
-## Requisitos previos
-
-* Python 3.10 o superior (`py --version` o `python --version`)
-* `pip`
-
 ## Instalación y ejecución
 
 1. Clonar el repositorio y entrar a la carpeta del proyecto:
 
    ```bash
-   git clone https://github.com/Fxstxngg/sistema_soporte_inacap.git
+   git clone [https://github.com/Fxstxngg/sistema_soporte_inacap.git](https://github.com/Fxstxngg/sistema_soporte_inacap.git)
    cd sistema_soporte_inacap
+   ```
 
 2. Instalar dependencias:
 
-    pip install -r requirements.txt
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-3. Copiar la plantilla de configuración local:(Opcional, en caso de que no se cree el .env)
+3. Copiar la plantilla de configuración local (opcional; si no creas `.env`, se usan los valores por defecto):
 
-    copy .env.example .env
+   ```bash
+   copy .env.example .env
+   ```
 
-4. Inicializar la base de datos con datos ficticios de prueba (opcional, main.py también lo ejecuta al iniciar):
+4. Inicializar la base de datos con datos ficticios de prueba (opcional, `main.py` también lo ejecuta al iniciar):
 
-    python -m database.init_db
-    
+   ```bash
+   python -m database.init_db
+   ```
+
 5. Ejecutar la aplicación:
 
-    python main.py
+   ```bash
+   python main.py
+   ```
 
 6. Ejecutar las pruebas automatizadas (QA):
 
    ```bash
    python -m unittest discover -s tests -v
+   ```
 
-
-7. Usuarios ficticios de prueba
+7. Usuarios ficticios de prueba:
 
    | Perfil        | Usuario   | Contraseña |
    | ------------- | --------- | ---------- |
