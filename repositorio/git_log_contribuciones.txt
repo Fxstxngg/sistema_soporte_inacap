@@ -1,11 +1,79 @@
-﻿*   commit 3c8c6111acc1570182cd675b4619b6f7fbefbeb3 (HEAD -> main, origin/main)
+* commit efc69e9cf3eef8a0b3f2133f03ca18305cc2f2ad
+| Author: Fxstxngg <ferna.jso@gmail.com>
+| Date:   Fri Dec 18 23:24:01 2026 -0300
+| 
+|     fix(cli,docs): prioridad numerica, estado case-insensitive y cierre bloques README
+| 
+|  README.md | 37 +++++++++++++++++++------------------
+|  1 file changed, 19 insertions(+), 18 deletions(-)
+| 
+* commit 4cb77337666f2c89824104e962610837904eb986
+| Author: Fxstxngg <ferna.jso@gmail.com>
+| Date:   Fri Dec 18 15:36:37 2026 -0300
+| 
+|     docs: dar formato de tabla a usuarios de prueba en README
+| 
+|  README.md | 7 ++++---
+|  1 file changed, 4 insertions(+), 3 deletions(-)
+| 
+* commit c5dfd2d0f2c2972e75136956ce9902563b8270f1
+| Author: Fxstxngg <ferna.jso@gmail.com>
+| Date:   Fri Dec 18 15:33:03 2026 -0300
+| 
+|     fix(cli): prioridad numerica, estado sin distinguir mayusculas y titulo QA en README
+| 
+|  README.md             | 15 ++++++++++-----
+|  cli/solicitud_menu.py | 39 +++++++++++++++++++++++++++++++--------
+|  utils/validators.py   |  8 ++++++--
+|  3 files changed, 47 insertions(+), 15 deletions(-)
+| 
+* commit 228525e1d0b1bc3289dad1d23eaed07a770e5b01
+| Author: Fxstxngg <ferna.jso@gmail.com>
+| Date:   Fri Dec 18 12:28:10 2026 -0300
+| 
+|     fix: subir cambios en DAOs, security y corregir git clone en README
+| 
+|  README.md            | 2 +-
+|  dao/solicitud_dao.py | 7 ++++---
+|  dao/usuario_dao.py   | 8 ++++----
+|  utils/security.py    | 2 +-
+|  4 files changed, 10 insertions(+), 9 deletions(-)
+| 
+* commit f7341b927b67ac0dfc348f3da1abf8a14b463afc
+| Author: Fxstxngg <ferna.jso@gmail.com>
+| Date:   Fri Dec 18 12:06:59 2026 -0300
+| 
+|     docs(repo): identificar integrantes en asignacion de variantes
+| 
+|  repositorio/asignacion_variantes.md | 6 +++---
+|  1 file changed, 3 insertions(+), 3 deletions(-)
+| 
+* commit 77efdf33869c91e0b662cb4360871f67bc1d5c6c
+| Author: Fxstxngg <ferna.jso@gmail.com>
+| Date:   Thu Dec 17 00:15:30 2026 -0300
+| 
+|     docs: actualizar README y registro de contribuciones 2
+| 
+|  README.md | 32 ++++++++++++++++++++++++++++++--
+|  1 file changed, 30 insertions(+), 2 deletions(-)
+| 
+* commit 9a512ef49d04d106630718c11c62652cf8a30ac8
+| Author: Fxstxngg <ferna.jso@gmail.com>
+| Date:   Thu Dec 17 00:12:24 2026 -0300
+| 
+|     docs: actualizar README y registro de contribuciones
+| 
+|  repositorio/git_log_contribuciones.txt | Bin 10724 -> 8738 bytes
+|  1 file changed, 0 insertions(+), 0 deletions(-)
+|   
+*   commit 3c8c6111acc1570182cd675b4619b6f7fbefbeb3
 |\  Merge: db25083 97c4b0f
 | | Author: Fxstxngg <ferna.jso@gmail.com>
 | | Date:   Wed Dec 16 22:29:57 2026 -0300
 | | 
 | |     merge: integrar categorias y reportes con solicitudes y usuarios
 | | 
-| * commit 97c4b0ff1d3f270029e80ed0d6192135cf493cf9 (origin/feat/categorias-reportes, feat/categorias-reportes)
+| * commit 97c4b0ff1d3f270029e80ed0d6192135cf493cf9
 | | Author: Fxstxngg <ferna.jso@gmail.com>
 | | Date:   Sun Dec 13 17:37:43 2026 -0300
 | | 
@@ -36,7 +104,7 @@
 | |  10 files changed, 496 insertions(+), 5 deletions(-)
 | | 
 * | commit db25083069eb215707741cd29c6ebc8570e167c0
-| | Author: angel0234 <├íngel.espinosa02@inacapmail.cl>
+| | Author: angel0234 <ángel.espinosa02@inacapmail.cl>
 | | Date:   Wed Dec 16 18:50:15 2026 -0300
 | | 
 | |     docs(repo): exportar historial de contribuciones
@@ -53,8 +121,8 @@
 | | |     
 | | |     test(qa): agregar suite de 8 pruebas unitarias
 | | | 
-| * | commit 4d89422b536d02790e67ae7255d67ef3d8595249 (origin/chore/qa-y-evidencias)
-|/ /  Author: angel0234 <├íngel.espinosa02@inacapmail.cl>
+| * | commit 4d89422b536d02790e67ae7255d67ef3d8595249
+|/ /  Author: angel0234 <ángel.espinosa02@inacapmail.cl>
 | |   Date:   Wed Dec 16 18:47:29 2026 -0300
 | |   
 | |       test(qa): agregar suite de 8 pruebas unitarias
@@ -72,8 +140,8 @@
 | | |     
 | | |     Feat/solicitudes flujo
 | | | 
-| * | commit bc338eecce5d1d68c71c176ad5a213a1f286b955 (origin/feat/solicitudes-flujo)
-| | | Author: angel0234 <├íngel.espinosa02@inacapmail.cl>
+| * | commit bc338eecce5d1d68c71c176ad5a213a1f286b955
+| | | Author: angel0234 <ángel.espinosa02@inacapmail.cl>
 | | | Date:   Wed Dec 16 18:32:46 2026 -0300
 | | | 
 | | |     feat(solicitudes): crear SolicitudMenu y conectar RF03/RF05 al menu principal
@@ -84,7 +152,7 @@
 | | |  3 files changed, 175 insertions(+), 2 deletions(-)
 | | | 
 | * | commit 4535d1c855cc00f7897d58f4a1fd38b216b1d51e
-| | | Author: angel0234 <├íngel.espinosa02@inacapmail.cl>
+| | | Author: angel0234 <ángel.espinosa02@inacapmail.cl>
 | | | Date:   Wed Dec 16 18:32:39 2026 -0300
 | | | 
 | | |     feat(solicitudes): implementar SolicitudService con maquina de estados y trazabilidad
@@ -93,7 +161,7 @@
 | | |  1 file changed, 237 insertions(+)
 | | | 
 | * | commit 23acb670b6cb7ef1a5cfbb656bc3a1b12ccc7269
-| | | Author: angel0234 <├íngel.espinosa02@inacapmail.cl>
+| | | Author: angel0234 <ángel.espinosa02@inacapmail.cl>
 | | | Date:   Wed Dec 16 18:32:31 2026 -0300
 | | | 
 | | |     feat(solicitudes): agregar SolicitudDAO y HistorialDAO con SQL parametrizado
@@ -103,7 +171,7 @@
 | | |  2 files changed, 204 insertions(+)
 | | | 
 | * | commit baa18a9565cc9c31e27d0e006e6c615b1bbdcc9b
-|/ /  Author: angel0234 <├íngel.espinosa02@inacapmail.cl>
+|/ /  Author: angel0234 <ángel.espinosa02@inacapmail.cl>
 | |   Date:   Wed Dec 16 18:32:18 2026 -0300
 | |   
 | |       feat(solicitudes): implementar modelos Solicitud y HistorialSolicitud
@@ -121,8 +189,8 @@
 | |       
 | |       Feat/crud usuarios
 | | 
-| * commit b37c21d777acceee1e50d3fe903bc9e7671c97d3 (origin/feat/crud-usuarios)
-| | Author: angel0234 <├íngel.espinosa02@inacapmail.cl>
+| * commit b37c21d777acceee1e50d3fe903bc9e7671c97d3
+| | Author: angel0234 <ángel.espinosa02@inacapmail.cl>
 | | Date:   Wed Dec 16 18:16:03 2026 -0300
 | | 
 | |     feat(usuarios): crear UsuarioMenu y conectar RF02 al menu principal
@@ -133,7 +201,7 @@
 | |  3 files changed, 132 insertions(+), 5 deletions(-)
 | | 
 | * commit ee7134fa10c8db43a48c96f533030f0c08a2b1a3
-| | Author: angel0234 <├íngel.espinosa02@inacapmail.cl>
+| | Author: angel0234 <ángel.espinosa02@inacapmail.cl>
 | | Date:   Wed Dec 16 18:15:42 2026 -0300
 | | 
 | |     feat(usuarios): agregar UsuarioService con validaciones y control de permisos
@@ -142,7 +210,7 @@
 | |  1 file changed, 103 insertions(+)
 | | 
 | * commit 7842646fe91eb4212034dc790d703f8fbe23af15
-|/  Author: angel0234 <├íngel.espinosa02@inacapmail.cl>
+|/  Author: angel0234 <ángel.espinosa02@inacapmail.cl>
 |   Date:   Wed Dec 16 18:14:40 2026 -0300
 |   
 |       feat(usuarios): implementar UsuarioDAO con consultas SQL parametrizadas
@@ -151,7 +219,7 @@
 |    dao/usuario_dao.py | 89 ++++++++++++++++++++++++++++++++++++++++++++++++++
 |    2 files changed, 89 insertions(+)
 | 
-* commit f2bafbe53e3b3b74322a96d194cab34edce14e7b (origin/feat/autenticacion, feat/autenticacion)
+* commit f2bafbe53e3b3b74322a96d194cab34edce14e7b
 | Author: Fxstxngg <ferna.jso@gmail.com>
 | Date:   Sun Dec 13 16:59:49 2026 -0300
 | 
